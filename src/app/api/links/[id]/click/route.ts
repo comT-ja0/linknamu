@@ -18,15 +18,20 @@ export async function POST(_req: NextRequest, ctx: RouteContext<"/api/links/[id]
       return Response.json({ ok: false, error: "DB가 설정되지 않았습니다." }, { status: 503 });
     }
 
-    const result = await db
-      .collection("links")
-      .updateOne({ _id: new ObjectId(id) }, { $inc: { clicks: 1 } });
+    const doc = await db
+      .collection<{ clicks: number }>("links")
+      .findOneAndUpdate(
+        { _id: new ObjectId(id) },
+        { $inc: { clicks: 1 } },
+        { returnDocument: "after", projection: { clicks: 1 } },
+      );
 
-    if (result.matchedCount === 0) {
+    if (!doc) {
       return Response.json({ ok: false, error: "링크를 찾을 수 없습니다." }, { status: 404 });
     }
 
-    return Response.json({ ok: true });
+    // 증가된 뒤의 클릭 수를 돌려줍니다 (카드에 바로 표시)
+    return Response.json({ ok: true, clicks: doc.clicks });
   } catch (error) {
     console.error("[click] 클릭 수를 기록하지 못했습니다.", error);
     return Response.json({ ok: false, error: "클릭 기록에 실패했습니다." }, { status: 500 });
