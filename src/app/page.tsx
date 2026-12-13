@@ -11,7 +11,7 @@ import type { LinkItem } from "@/types/link";
 
 // 내 링크 목록 (MongoDB 연결 전까지 여기서 관리)
 const dummyLinks: LinkItem[] = [
-  { id: "dummy-github", title: "GitHub", url: "https://github.com/isletjy", icon: "💻", order: 1 },
+  { id: "dummy-github", title: "GitHub", url: "https://github.com/comT-ja0", icon: "💻", order: 1 },
   { id: "dummy-instagram", title: "Instagram", url: "https://www.instagram.com/comt_ja0", icon: "📷", order: 2 },
 ];
 
