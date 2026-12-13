@@ -14,11 +14,14 @@ function recordClick(id: string) {
 }
 
 export default function LinkCard({ link }: { link: LinkItem }) {
+  // 웹 주소(http/https)는 새 탭으로, mailto: 같은 링크는 현재 창에서 메일 앱을 엽니다.
+  const isWeb = /^https?:\/\//i.test(link.url);
+
   return (
     <a
       href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isWeb ? "_blank" : undefined}
+      rel={isWeb ? "noopener noreferrer" : undefined}
       onClick={() => recordClick(link.id)}
       className="group flex min-h-14 items-center gap-4 rounded-2xl border border-pink-100 bg-white/80 px-4 py-3 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md hover:shadow-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
@@ -35,7 +38,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
       >
         ›
       </span>
-      <span className="sr-only">(새 탭에서 열림)</span>
+      {isWeb && <span className="sr-only">(새 탭에서 열림)</span>}
     </a>
   );
 }

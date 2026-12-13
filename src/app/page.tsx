@@ -13,6 +13,7 @@ import type { LinkItem } from "@/types/link";
 const dummyLinks: LinkItem[] = [
   { id: "dummy-github", title: "GitHub", url: "https://github.com/comT-ja0", icon: "💻", order: 1 },
   { id: "dummy-instagram", title: "Instagram", url: "https://www.instagram.com/comt_ja0", icon: "📷", order: 2 },
+  { id: "dummy-email", title: "Email", url: "mailto:islet82@naver.com", icon: "✉️", order: 3 },
 ];
 
 export default function Home() {
