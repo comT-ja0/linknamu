@@ -1,0 +1,5 @@
+[
+  { "title": "GitHub", "url": "https://github.com/comT-ja0", "icon": "💻", "order": 1 },
+  { "title": "Instagram", "url": "https://www.instagram.com/comt_ja0", "icon": "📷", "order": 2 },
+  { "title": "Email", "url": "mailto:islet82@naver.com", "icon": "✉️", "order": 3 }
+]

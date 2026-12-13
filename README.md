@@ -17,7 +17,7 @@ MongoDB를 연결하지 않아도 **예시 링크**로 화면을 확인할 수 �
 
 1. `.env.example`을 복사해 `.env.local`을 만듭니다.
 2. `MONGODB_URI`에 Atlas 연결 문자열을 넣습니다.
-3. 예시 링크를 DB에 넣습니다: `npm run seed`
+3. 링크 목록(`src/data/links.json`)을 DB에 넣습니다: `npm run seed`
 4. `npm run dev`를 다시 실행합니다.
 
 > `.env.local`은 `.gitignore`에 들어 있어 커밋되지 않습니다.
@@ -25,8 +25,8 @@ MongoDB를 연결하지 않아도 **예시 링크**로 화면을 확인할 수 �
 ## 내 정보와 링크 바꾸기
 
 - 이름·소개·사진: `src/data/profile.ts`
-- 링크: MongoDB `links` 컬렉션 (`title`, `url`, `icon`, `order`, `clicks`)
-- 클릭 수 확인: Atlas의 `links` 컬렉션에서 `clicks` 값
+- 링크: `src/data/links.json` 을 고친 뒤 `npm run seed` (쌓인 클릭 수는 유지)
+- 클릭 수 확인: `/stats` 페이지 (또는 Atlas의 `links` 컬렉션 `clicks` 값)
 
 ## 폴더 구조
 
